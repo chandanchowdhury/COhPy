@@ -1,0 +1,19 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[requires]
+python_version = "3.14"
+
+[[source]]
+verify_ssl = true
+name = "github"
+url = "https://${github_tokenname}:${github_tokenvalue}@github.com/GITHUB_USER/GITHUB_PROJECT"
+
+[packages]
+weather-client = {path = "../weather_client", editable = true}
+
+[dev-packages]
+pytest = "==9.2.0"
+pytest-mock = "==3.17.0"
