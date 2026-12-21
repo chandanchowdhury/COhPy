@@ -1,0 +1,63 @@
+[build-system]
+requires = [
+    "setuptools==84.2.1",
+    # "setuptools-scm==10.3.4",
+]
+# build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# This empty section is required
+
+[project]
+# Q1: What happens when we change name?
+name = "weather-client"
+description = "Python package for COhPy"
+
+dependencies = [
+    "httpx[http2]==0.28.1",
+]
+# dynamic = ["version"]
+version = "0.0.1"
+
+keywords = ["cohpy", "noaa"]
+
+requires-python = ">=3.12,<4"
+license = "BSD-3-Clause"
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.5",
+    "pytest-mock==3.14.0",    
+]
+
+[tool.pylint]
+max-line-length = 100
+disable = [
+    'invalid-name',
+    'missing-module-docstring',
+    'missing-class-docstring',
+    'missing-function-docstring',
+    ]
+exit-zero = true
+
+[tool.bandit]
+exclude_dirs = [
+  "tests",
+  "build",
+  ".venv",
+]
+
+[tool.black]
+target-version = [ "py312" ]
+
+[tool.isort]
+profile = "black"
+
+[tool.pytest.ini_options]
+pythonpath = "src"
