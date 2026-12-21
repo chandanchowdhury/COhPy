@@ -1,0 +1,18 @@
+# This is Git's per-user configuration file.
+[user]
+# Please adapt and uncomment the following lines:
+	email = chandanchowdhuryksu+github@gmail.com
+    #name = Chandan
+    #signingkey = /Users/chandan/.ssh/id_ed25519.pub
+	name = chandanchowdhury
+	signingkey = /Users/chandan/.ssh/id_ed25519.pub
+[init]
+	defaultBranch = main
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true
+[pull]
+	rebase = false
